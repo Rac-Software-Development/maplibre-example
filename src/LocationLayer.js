@@ -1,0 +1,90 @@
+import maplibregl from "maplibre-gl";
+import locations from "./locations.json";
+import markerImage from "./marker.svg";
+
+const LOCATION_SOURCE = "locations";
+const LOCATION_MARKER = "location";
+const LOCATION_MARKER_LAYER = "markers";
+
+export default class LocationLayer {
+  static #markerSize = [44, 44];
+  static #markerOffset = [-22, -22];
+  static pixelRatio = window?.devicePixelRatio || 1;
+  map;
+  popup;
+  tooltip;
+
+  constructor(map) {
+    this.map = map;
+    this.popup = new maplibregl.Popup({
+      closeButton: true,
+      closeOnClick: true,
+      offset: LocationLayer.#markerOffset,
+    });
+    this.tooltip = new maplibregl.Popup({
+      closeButton: false,
+      offset: [0, 4],
+      anchor: "top",
+      className: "tooltip",
+    });
+
+    map.addImage(LOCATION_MARKER, LocationLayer.createImage(markerImage));
+    map.addSource(LOCATION_SOURCE, {
+      type: "geojson",
+      data: locations,
+    });
+
+    map.addLayer({
+      id: LOCATION_MARKER_LAYER,
+      type: "symbol",
+      source: LOCATION_SOURCE,
+      layout: {
+        "icon-image": LOCATION_MARKER,
+        "icon-size": 1 / LocationLayer.pixelRatio,
+        "icon-offset": LocationLayer.#markerOffset.map(
+          (offset) => offset * LocationLayer.pixelRatio,
+        ),
+      },
+    });
+
+    map.on("click", LOCATION_MARKER_LAYER, this.handleClick);
+    map.on("mouseover", LOCATION_MARKER_LAYER, this.handleMouseOver);
+    map.on("mouseout", LOCATION_MARKER_LAYER, this.handleMouseOut);
+  }
+
+  handleClick = (event) => {
+    const [feature] = event.features;
+    this.popup
+      .setLngLat(feature.geometry.coordinates)
+      .setHTML(
+        `<h2>${feature.properties.title}</h2><p>${feature.properties.address}</p>`,
+      )
+      .addTo(this.map);
+  };
+
+  handleMouseOver = (event) => {
+    const [feature] = event.features;
+    this.map.getCanvas().style.cursor = "pointer";
+    this.tooltip
+      .setLngLat(feature.geometry.coordinates)
+      .setText(feature.properties.title)
+      .addTo(this.map);
+  };
+
+  handleMouseOut = () => {
+    this.map.getCanvas().style.cursor = "";
+    this.tooltip.remove();
+  };
+
+  static createImage(src) {
+    const pixelRatio = LocationLayer.pixelRatio;
+    const element = document.createElement("img");
+    element.src = src;
+    element.width = LocationLayer.#markerSize[0] * pixelRatio;
+    element.height = LocationLayer.#markerSize[1] * pixelRatio;
+    element.title = location.title;
+    element.style = "cursor: pointer;";
+    element.ariaLabel = location.title;
+    return element;
+  }
+}

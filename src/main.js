@@ -1,8 +1,7 @@
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { features } from "./locations.json";
 import "./style.css";
-import LocationMarker from "./LocationMarker";
+import LocationLayer from "./LocationLayer";
 
 const map = new maplibregl.Map({
   container: "map",
@@ -18,6 +17,6 @@ map.addControl(
   }),
 );
 
-for (const feature of features) {
-  new LocationMarker(feature).addTo(map);
-}
+map.on("load", () => {
+  new LocationLayer(map);
+});
