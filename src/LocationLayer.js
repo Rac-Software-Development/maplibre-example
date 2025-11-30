@@ -1,10 +1,13 @@
 import maplibregl from "maplibre-gl";
 import locations from "./locations.json";
 import markerImage from "./marker.svg";
+import clusterImage from "./multiple.svg";
 
 const LOCATION_SOURCE = "locations";
 const LOCATION_MARKER = "location";
+const LOCATION_CLUSTER = "cluster";
 const LOCATION_MARKER_LAYER = "markers";
+const LOCATION_CLUSTER_LAYER = "clusters";
 
 export default class LocationLayer {
   static #markerSize = [44, 44];
@@ -28,16 +31,34 @@ export default class LocationLayer {
       className: "tooltip",
     });
 
+    map.addImage(LOCATION_CLUSTER, LocationLayer.createImage(clusterImage));
     map.addImage(LOCATION_MARKER, LocationLayer.createImage(markerImage));
+
     map.addSource(LOCATION_SOURCE, {
       type: "geojson",
       data: locations,
+      cluster: true,
+    });
+
+    map.addLayer({
+      id: LOCATION_CLUSTER_LAYER,
+      type: "symbol",
+      source: LOCATION_SOURCE,
+      filter: ["has", "point_count"],
+      layout: {
+        "icon-image": LOCATION_CLUSTER,
+        "icon-size": 1 / LocationLayer.pixelRatio,
+        "icon-offset": LocationLayer.#markerOffset.map(
+          (offset) => offset * LocationLayer.pixelRatio,
+        ),
+      },
     });
 
     map.addLayer({
       id: LOCATION_MARKER_LAYER,
       type: "symbol",
       source: LOCATION_SOURCE,
+      filter: ["!", ["has", "point_count"]],
       layout: {
         "icon-image": LOCATION_MARKER,
         "icon-size": 1 / LocationLayer.pixelRatio,
