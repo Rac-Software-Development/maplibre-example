@@ -8,6 +8,7 @@ const map = new maplibregl.Map({
   style: "https://tiles.versatiles.org/assets/styles/colorful/style.json",
   center: [4.479581, 51.921322],
   zoom: 12,
+  fadeDuration: 0,
 });
 
 map.addControl(

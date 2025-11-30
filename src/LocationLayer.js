@@ -4,10 +4,10 @@ import markerImage from "./marker.svg";
 import clusterImage from "./multiple.svg";
 
 const LOCATION_SOURCE = "locations";
-const LOCATION_MARKER = "location";
 const LOCATION_CLUSTER = "cluster";
-const LOCATION_MARKER_LAYER = "markers";
 const LOCATION_CLUSTER_LAYER = "clusters";
+const LOCATION_MARKER = "location";
+const LOCATION_MARKER_LAYER = "markers";
 
 export default class LocationLayer {
   static #markerSize = [44, 44];
@@ -38,6 +38,10 @@ export default class LocationLayer {
       type: "geojson",
       data: locations,
       cluster: true,
+      clusterRadius: LocationLayer.#markerSize.reduce(
+        (acc, size) => acc + size,
+        0,
+      ),
     });
 
     map.addLayer({
@@ -54,6 +58,10 @@ export default class LocationLayer {
       },
     });
 
+    map.on("click", LOCATION_CLUSTER_LAYER, this.handleClusterClick);
+    map.on("mouseover", LOCATION_CLUSTER_LAYER, this.handleClusterMouseOver);
+    map.on("mouseout", LOCATION_CLUSTER_LAYER, this.handleClusterMouseOut);
+
     map.addLayer({
       id: LOCATION_MARKER_LAYER,
       type: "symbol",
@@ -68,12 +76,42 @@ export default class LocationLayer {
       },
     });
 
-    map.on("click", LOCATION_MARKER_LAYER, this.handleClick);
-    map.on("mouseover", LOCATION_MARKER_LAYER, this.handleMouseOver);
-    map.on("mouseout", LOCATION_MARKER_LAYER, this.handleMouseOut);
+    map.on("click", LOCATION_MARKER_LAYER, this.handleMarkerClick);
+    map.on("mouseover", LOCATION_MARKER_LAYER, this.handleMarkerMouseOver);
+    map.on("mouseout", LOCATION_MARKER_LAYER, this.handleMarkerMouseOut);
   }
 
-  handleClick = (event) => {
+  handleClusterClick = async (event) => {
+    const [feature] = this.map.queryRenderedFeatures(event.point, {
+      layers: [LOCATION_CLUSTER_LAYER],
+    });
+    const clusterId = feature.properties.cluster_id;
+    const zoom = await this.map
+      .getSource(LOCATION_SOURCE)
+      .getClusterExpansionZoom(clusterId);
+
+    this.map.easeTo({
+      center: feature.geometry.coordinates,
+      zoom,
+    });
+  };
+
+  handleClusterMouseOver = async (event) => {
+    this.map.getCanvas().style.cursor = "pointer";
+    const [feature] = event.features;
+    const count = feature.properties.point_count;
+    this.tooltip
+      .setLngLat(feature.geometry.coordinates)
+      .setText(`${count} locaties`)
+      .addTo(this.map);
+  };
+
+  handleClusterMouseOut = () => {
+    this.map.getCanvas().style.cursor = "";
+    this.tooltip.remove();
+  };
+
+  handleMarkerClick = (event) => {
     const [feature] = event.features;
     this.popup
       .setLngLat(feature.geometry.coordinates)
@@ -83,7 +121,7 @@ export default class LocationLayer {
       .addTo(this.map);
   };
 
-  handleMouseOver = (event) => {
+  handleMarkerMouseOver = (event) => {
     const [feature] = event.features;
     this.map.getCanvas().style.cursor = "pointer";
     this.tooltip
@@ -92,7 +130,7 @@ export default class LocationLayer {
       .addTo(this.map);
   };
 
-  handleMouseOut = () => {
+  handleMarkerMouseOut = () => {
     this.map.getCanvas().style.cursor = "";
     this.tooltip.remove();
   };
