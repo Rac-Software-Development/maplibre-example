@@ -1,0 +1,170 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Academieplein",
+        "address": "G.J. de Jonghweg 4 - 6\n3015 GG Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.46251, 51.91007]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Blaak 10",
+        "address": "Blaak 10\n3011 TA Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.488348, 51.918646]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Blaak 555",
+        "address": "Blaak 555\n3011 GB Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.48269, 51.91873]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Hillevliet 90",
+        "address": "Hillevliet 90\n3074 KD Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.50635, 51.89592]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Kralingse Zoom",
+        "address": "Kralingse Zoom 91\n3063 ND Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.527551, 51.915274]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Lloydstraat 300",
+        "address": "Lloydstraat 300\n3024 EA Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.460441, 51.902771]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Musempark Laagbouw",
+        "address": "Musempark 40\n3015 CX Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.468747, 51.913518]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Musempark Hoogbouw",
+        "address": "Burgemeester s'Jacobplein 1\n3015 CA Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.465543, 51.911828]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Pieter de Hoochweg",
+        "address": "Pieter de Hoochweg 129\n3024BG CA Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.459289, 51.90626]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "RDM Rotterdam",
+        "address": "RDM-kade 59\n3089 JR Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.4198, 51.89757]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Rochussenstraat",
+        "address": "Rochussenstraat 198\n3015 EK Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.462644, 51.91101]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Wijnhaven 61",
+        "address": "Wijnhaven 61\n3011 WJ Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.48801, 51.91804]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Wijnhaven 99",
+        "address": "Wijnhaven 99\n3011 WN Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.484646, 51.917383]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Wijnhaven 103",
+        "address": "Wijnhaven 103\n3011 WN Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.484236, 51.917303]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Wijnhaven 107",
+        "address": "Wijnhaven 107\n3011 WN Rotterdam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4.48405, 51.91722]
+      }
+    }
+  ]
+}
